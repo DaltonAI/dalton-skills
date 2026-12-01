@@ -1,19 +1,19 @@
 ---
 name: dalton-review-ideas
-description: Go over the test ideas Dalton's CRO agent found on a store - check each finding against the live site and the account's past tests, check and fix the draft it built, and recommend which to save, which to fix first and which to discard. Use when someone asks to review, go through or triage their Dalton ideas, the CRO agent's opportunities or the Inspiration screen, asks which Dalton suggestions are worth running, or for a weekly ideas review. Needs the Dalton MCP connected. Built by Dalton (getdalton.com).
+description: Go over the test ideas Dalton's CRO agent found on a store ("Dalton suggests" on its Ideas screen) - check each finding against the live site and the account's past tests, check and fix the draft it built, and recommend which to keep, which to fix first and which to turn down. Use when someone asks to review, go through or triage their Dalton ideas or suggestions, the CRO agent's opportunities or the Ideas screen, asks which Dalton suggestions are worth running, or for a weekly ideas review. Needs the Dalton MCP connected. Built by Dalton (getdalton.com).
 license: MIT
 ---
 
 # Review the CRO agent's ideas
 
-Goal: the user spends a few minutes deciding, not an hour reading. For every idea Dalton's CRO agent found: is the finding true, is the test any good, does it fit the plan, and is the draft ready. The user saves or discards; you check, fix and recommend.
+Goal: the user spends a few minutes deciding, not an hour reading. For every idea Dalton's CRO agent found: is the finding true, is the test any good, does it fit the plan, and is the draft ready. The user keeps or turns down; you check, fix and recommend.
 
 ## 1. Gather
 
 - `whoami` for the account.
-- `cro_agent_opportunities`: each idea's finding, the full report and the test the agent drafted. `list_ideas` gives the same ideas more briefly, plus the ideas the team saved for later.
+- `list_ideas` with `stage="suggestion"`: Dalton's suggestions, each with its finding, its priority and the test the agent drafted. `list_ideas` without a stage adds the team's own ideas and drafts (the backlog), and the ideas already given a month (the roadmap).
 - `get_learnings` and `list_experiments` (running, and finished): what's running now and what was tried before.
-- The roadmap, if there is one (the saved ideas with their launch months, or a plan the user shares).
+- The roadmap, if there is one (the ideas and tests with launch months, or a plan the user shares).
 
 ## 2. Check each idea
 
@@ -30,23 +30,23 @@ Each idea comes with a drafted test. Open it with `get_experiment` and look at t
 - Do prices, names and ratings come from the page, not hard-coded from one product?
 - Does anything else on the page break?
 
-Fix what's off with `update_variant`. The draft stays the agent's idea until the user saves it. For a full pre-launch check, use `qa-variant`.
+Fix what's off with `update_variant`. The draft stays a suggestion until the user keeps it ("Keep idea"). For a full pre-launch check, use `qa-variant`.
 
 ## 4. Recommend
 
 Sort every idea into one of four:
-- **Save:** true, worth testing, draft works. Say which roadmap month it fits.
-- **Save after a fix:** good idea, draft needed work. Say what you fixed, or what still needs fixing.
+- **Keep:** true, worth testing, draft works. Say which roadmap month it fits.
+- **Keep after a fix:** good idea, draft needed work. Say what you fixed, or what still needs fixing.
 - **Later:** good idea, wrong moment (clashes with a running test, a sale, or the plan). Offer to save it for later with `create_idea` and a launch month.
-- **Discard:** not true anymore, tried and lost, too small for the traffic, or off brand. One line why.
+- **Turn down:** not true anymore, tried and lost, too small for the traffic, or off brand. One line why.
 
 ## 5. Deliver
 
 A short message the user can act on in minutes:
-1. One line: how many ideas, how many worth saving.
+1. One line: how many ideas, how many worth keeping.
 2. Per idea, best first: name, one line on the finding, your recommendation and why, and the editor link.
 3. What you fixed in the drafts.
 
-The user decides. Save an idea to their tests with `accept_idea` only when they ask you to. Discarding is always theirs, in Dalton. Launching stays with them too.
+The user decides. Keep a suggestion with `accept_idea` ("Keep idea") only when they ask you to. Turning one down ("Not interested") is always theirs, in Dalton. Launching stays with them too.
 
 If this runs on a schedule (see `dalton-usage`), only report ideas that are new since the last review, and keep it to a few lines when nothing changed.
