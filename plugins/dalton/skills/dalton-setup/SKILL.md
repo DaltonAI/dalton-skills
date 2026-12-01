@@ -75,7 +75,7 @@ Dalton has little data of its own yet, so draw on:
 - **The store's own analytics** (Shopify, GA4): visits per page type and device, to size the tests.
 - **The live site:** walk it as a shopper on mobile and desktop (`funnel-walkthrough`).
 - **Competitors:** what they do at the same buying moments (`competitor-roadmap`, `side-by-side`).
-- **Dalton:** the brand and competitor scan (`read_brand_intelligence`) and any ideas the CRO agent already found (`cro_agent_opportunities`).
+- **Dalton:** the brand and competitor scan (`read_brand_intelligence`) and the test ideas its CRO agent already found (`list_ideas`, under "Dalton suggests").
 - **Customer voice:** reviews, support questions, what the ads promise.
 
 For the full process use `cro-audit`. The roadmap's shape:
